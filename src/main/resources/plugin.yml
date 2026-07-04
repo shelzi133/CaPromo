@@ -1,0 +1,17 @@
+name: CaPromo
+version: '1.0'
+main: z.caPromo.CaPromo
+api-version: '1.21'
+
+commands:
+  capr:
+    description: Управление промокодами
+    usage: /capr <create|edit|remove|command|list|info|top|reload>
+    permission: capr.admin
+    permission-message: "У вас нет прав!"
+
+permissions:
+  capr.admin:
+    default: op
+  capr.use:
+    default: true

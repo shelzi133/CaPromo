@@ -1,0 +1,86 @@
+success-prefix: '&#00D230★ &f'
+error-prefix: '&#FF2424&l⁉ &f'
+message:
+  #System
+  no-permission: "You don't have permission to use this command."
+  player-only: "This command can only be used by a player."
+  reload-success: "Configuration reloaded."
+  unknown-subcommand: "&#FF5555Unknown subcommand. Use create, edit, remove, command, list, info, top, link, unlink, reset, undo or reload."
+
+  #Command usage
+  usage-create: "Usage: &#FFB759/capr create <name> [userLimit] [totalLimit] [expireTime] [commandsToRun] [messages]. &7You can specify only <name> — the rest will be taken from config.yml (defaults). Wrap all command arguments in quotes "
+  usage-edit: "Usage: &#FFB759/capr edit <name> <field> <value>"
+  usage-remove: "Usage: &#FFB759/capr remove <name>"
+  usage-command: "Usage: &#FFB759/capr command <add|remove> <name>"
+  usage-info: "Usage: &#FFB759/capr info <code>"
+  usage-use: "Usage: &#FFB759/promo <code>"
+
+  #Input errors
+  invalid-id: "The promo code name may only contain English letters and digits."
+  invalid-number: "The value must be a number."
+  invalid-time: "Invalid time format. Use &#FFB759numbers with m, h or d&f, for example &#FFB7591h30m."
+
+  #Creating a promo code
+  code-exists: "A promo code with this name already exists."
+  code-created: "Promo code &#FFB759{id} has been successfully created."
+  code-created-defaults: "Promo code &#FFB759{id} was created with default settings. You can change them in &#FFB759config.yml &7(defaults section) &for with the command &#FFB759/capr edit {id} <field> <value>."
+  code-not-found: "Promo code not found."
+  code-removed: "Promo code &#FFB759{id} has been removed."
+  code-edited: "Field &#FFB759{field} of promo code &#FFB759{id} has been updated."
+
+  #Removal
+  invalid-field: "Unknown field. Available: &#FFB759usage-limit-user, usage-limit, usage-limit-time, commands, activate-message."
+  command-exists: "This command is already registered."
+  command-added: "Command &#FFB759/{name} has been registered."
+  command-not-found: "This command is not registered."
+  command-removed: "Command &#FFB759/{name} has been removed."
+
+  #Promo code limits
+  code-expired: "This promo code has expired."
+  code-limit-reached: "This promo code has reached its total activation limit."
+  code-user-limit-reached: "You have already used this promo code the maximum number of times."
+  code-activated: "Promo code &#FFB759{id} has been successfully activated."
+
+  #/capr list command
+  list-empty: "There are no promo codes yet."
+  list-header: "Promo code list &#FFB759({count})&f:"
+  list-entry: "&7 - &#FFB759{id} &7» uses: &#FFB759{uses}"
+
+  #/capr info command
+  info-header: "Promo code &#FFB759{id}"
+  info-uses: "&7 - Total uses: &#FFB759{uses}"
+  info-uses-limit: "&7 - Usage limit: &#FFB759{limit}"
+  info-user-limit: "&7 - Per-player limit: &#FFB759{limit-user}"
+  info-expire: "&7 - Expires: &#FFB759{expire}"
+  info-expire-never: "never"
+
+  #/capr top command
+  top-empty: "There are no promo codes yet."
+  top-header: "Top promo codes by uses:"
+  top-entry: "&7 {place}. &#FFB759{id} &7» &#FFB759{uses}"
+
+  # /capr link command
+  invalid-link-field: "Unknown link parameter. Available: usage-limit-user, usage-limit, usage-limit-time."
+  link-same-code: "You cannot link a promo code to itself."
+  code-not-linked: "This promo code is not linked by that parameter."
+  codes-linked: "Promo codes &#FFB759{id1}&f and &#FFB759{id2}&f are now linked by &#FFB759{param}&f. This limit is now shared across the whole linked group."
+  code-unlinked: "Promo code &#FFB759{id}&f has been unlinked from its &#FFB759{param}&f group."
+
+  usage-reset: "&#FFAA00Usage: /capr reset <code> <parameter> [player] [all]. Parameters: usage-limit-user, usage-limit, usage-limit-time. Player name resets a single player (for usage-limit-user), all applies to the whole linked group."
+
+  # /capr reset command
+  invalid-reset-field: "Unknown reset parameter. Available: &#FFB759usage-limit-user, usage-limit, usage-limit-time."
+  reset-nick-not-applicable: "A player name can only be specified for usage-limit-user."
+  reset-no-expiration: "This promo code has no expiration to reset."
+  reset-player-single: "Limit &#FFB759{param}&fof promo code &#FFB759{id}&fhas been reset for player &&#FFB759{player}&f."
+  reset-player-single-group: "&Limit &#FFB759{param}&f has been reset for player &#FFB759{player}&f across the whole linked group (&#FFB759{id}&f)."
+  reset-player-all: "Limit &#FFB759{param}&f of promo code &f{id}&f has been reset for all players."
+  reset-player-all-group: "Limit &#FFB759{param}&fhas been reset for all players across the whole linked group (&f{id}&f)."
+  reset-usage-limit: "Total usage limit of promo code &#FFB759{id}&f has been reset."
+  reset-usage-limit-group: "Total usage limit has been reset across the whole linked group (&#FFB759{id}&f)."
+  reset-usage-time: "Expiration of promo code &#FFB759{id}&f has been reset to its original value."
+  reset-usage-time-group: "Expiration has been reset to its original value across the whole linked group (&#FFB759{id}&f)."
+
+  # /capr undo command
+  undo-empty: "Nothing to undo — the action history is empty."
+  undo-success: "Undone last action: &#FFB759{action}."

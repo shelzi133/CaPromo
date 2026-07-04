@@ -1,0 +1,94 @@
+success-prefix: '&#00D230★ &f'
+error-prefix: '&#FF2424&l⁉ &f'
+message:
+  # Системные
+  no-permission: У вас нет прав для использования этой команды.
+  player-only: Эту команду может использовать только игрок.
+  reload-success: Конфигурация перезагружена.
+  unknown-subcommand: "Неизвестная подкоманда. Используйте create, edit, remove, command, list, info, top, link, unlink, reset, undo или reload."
+
+  # Использование команды
+  usage-create: 'Использование: &#FFB759/capr create <название> [лимитИгрока] [лимитВсего]
+    [времяДействия] [командыДляВыполнения] [сообщения]. &7Можно указать только <название>
+    — остальные параметры будут взяты из config.yml (defaults). Все параметры в команде
+    указывайте в кавычках '
+  usage-edit: 'Использование: &#FFB759/capr edit <название> <поле> <значение>'
+  usage-remove: 'Использование: &#FFB759/capr remove <название>'
+  usage-command: 'Использование: &#FFB759/capr command <add|remove> <название>'
+  usage-info: 'Использование: &#FFB759/capr info <промокод>'
+  usage-use: 'Использование: &#FFB759/promo <промокод>'
+
+  # Ошибки ввода
+  invalid-id: Название промокода может содержать только английские буквы и цифры.
+  invalid-number: Значение должно быть числом.
+  invalid-time: Неверный формат времени. Используйте &#FFB759числа с m, h или d&f,
+    например &#FFB7591h30m.
+
+  # Создание промокода
+  code-exists: Промокод с таким названием уже существует.
+  code-created: Промокод &#FFB759{id} успешно создан.
+  code-created-defaults: Промокод &#FFB759{id} создан с настройками по умолчанию.
+    Их можно изменить в &#FFB759config.yml &7(раздел defaults) &fили командой &#FFB759/capr
+    edit {id} <поле> <значение>.
+  code-not-found: Промокод не найден.
+  code-removed: Промокод &#FFB759{id} удалён.
+  code-edited: Поле &#FFB759{field} промокода &#FFB759{id} обновлено.
+
+  # Удаление
+  invalid-field: 'Неизвестное поле. Доступны: &#FFB759usage-limit-user, usage-limit,
+    usage-limit-time, commands, activate-message.'
+  command-exists: Эта команда уже зарегистрирована.
+  command-added: Команда &#FFB759/{name} зарегистрирована.
+  command-not-found: Эта команда не зарегистрирована.
+  command-removed: Команда &#FFB759/{name} удалена.
+
+  # Лимиты промокода
+  code-expired: Срок действия этого промокода истёк.
+  code-limit-reached: Этот промокод достиг лимита общих активаций.
+  code-user-limit-reached: Вы уже использовали этот промокод максимальное количество
+    раз.
+  code-activated: Промокод &#FFB759{id} успешно активирован.
+
+  # Команда /capr list
+  list-empty: Промокодов пока нет.
+  list-header: 'Список промокодов &#FFB759({count})&f:'
+  list-entry: '&7 - &#FFB759{id} &7» использований: &#FFB759{uses}'
+
+  # Команда /capr info
+  info-header: Промокод &#FFB759{id}
+  info-uses: '&7 - Использований всего: &#FFB759{uses}'
+  info-uses-limit: '&7 - Лимит использований: &#FFB759{limit}'
+  info-user-limit: '&7 - Лимит на игрока: &#FFB759{limit-user}'
+  info-expire: '&7 - Истекает: &#FFB759{expire}'
+  info-expire-never: никогда
+
+  # Команда /capr top
+  top-empty: Промокодов пока нет.
+  top-header: 'Топ промокодов по использованиям:'
+  top-entry: '&7 {place}. &#FFB759{id} &7» &#FFB759{uses}'
+
+  # Команда /capr link
+  invalid-link-field: "Неизвестный параметр для связывания. Доступны: &#FFB759usage-limit-user, usage-limit, usage-limit-time."
+  link-same-code: "Нельзя связать промокод сам с собой."
+  code-not-linked: "Этот промокод не связан по данному параметру."
+  codes-linked: "Промокоды &#FFB759{id1}&f и &#FFB759{id2} связаны по параметру &#FFB759{param}. Теперь этот лимит общий для всей группы связанных промокодов."
+  code-unlinked: "Промокод &#FFB759{id}&f отвязан от группы по параметру &#FFB759{param}."
+
+  usage-reset: "Использование: &#FFB759/capr reset <промокод> <параметр> [ник] [all]. &fПараметры: &#FFB759usage-limit-user, usage-limit, usage-limit-time. Ник — сброс конкретному игроку (для usage-limit-user), all — применить ко всей группе связанных промокодов."
+
+  #Команда /capr reset
+  invalid-reset-field: "Неизвестный параметр для сброса. Доступны: &#FFB759usage-limit-user, usage-limit, usage-limit-time."
+  reset-nick-not-applicable: "Ник можно указывать только для параметра &#FFB759usage-limit-user."
+  reset-no-expiration: "У этого промокода нет ограничения по времени, сбрасывать нечего."
+  reset-player-single: "Лимит &#FFB759{param}&f промокода &#FFB759{id}&f сброшен для игрока &#FFB759{player}."
+  reset-player-single-group: "Лимит &#FFB759{param}&f сброшен для игрока &#FFB759{player}&f по всей группе связанных промокодов (&#FFB759{id}&f)."
+  reset-player-all: "Лимит v{param}&f промокода &#FFB759{id}&f сброшен для всех игроков."
+  reset-player-all-group: "Лимит &#FFB759{param}&f сброшен для всех игроков по всей группе связанных промокодов (&#FFB759{id}&f)."
+  reset-usage-limit: "Общий лимит использований промокода &#FFB759{id}&f сброшен."
+  reset-usage-limit-group: "Общий лимит использований сброшен по всей группе связанных промокодов (&#FFB759{id}&f)."
+  reset-usage-time: "Время действия промокода &#FFB759{id}&f сброшено до изначального значения."
+  reset-usage-time-group: "Время действия сброшено до изначального значения по всей группе связанных промокодов (&#FFB759{id}&f)."
+
+  #Команда /capr undo
+  undo-empty: "Нечего отменять — история действий пуста."
+  undo-success: "Отменено последнее действие: &#FFB759{action}."

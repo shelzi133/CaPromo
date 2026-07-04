@@ -1,0 +1,35 @@
+# Команды для ввода промокода
+promo_commands: # Нужен рестарт сервера
+  - promo
+  - code
+
+#Выбор языка lang.yml
+lang: ru_RU
+
+# Авто-ввод команд в чате
+tabcompleter:
+  command: true # Если false - то команда полностью выключается (нужен рестарт сервера)
+  code: false # Авто-ввод промокода в чате (для этого рестарт НЕ нужен)
+
+# Дефолтные значения для промокода
+defaults:
+  usage-limit-user: 1
+  usage-limit: -1
+  usage-limit-time: '-1'
+  commands:
+    - say {player} актвировал промокод
+  activate-message:
+    - '&cПромокод активирован!'
+
+# Подключение базы данных
+data-type: yml
+# Если yml - сохраняет в promo.yml файл в папке data(в папке плагина)
+# Если sql - сохраняет в бд, подключение снизу
+# Если вы выбрали yml, строки ниже можете игнорировать
+mysql:
+  host: localhost
+  port: 3306
+  database: capromo
+  user: root
+  password: password
+  useSSL: false
